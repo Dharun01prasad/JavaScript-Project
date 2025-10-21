@@ -1,33 +1,3 @@
-// products =[{
-//     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-//     name:"Black and Gray Athletic Cotton Socks - 6 Pairs",
-//     ratings: {
-//         stars: 4.5,
-//         count: 87
-//     },
-//     price_cents: 1090,
-// }, 
-
-// {
-//     image: "images/products/intermediate-composite-basketball.jpg",
-//     name:"Intermediate Size Basketball",
-//     ratings: {
-//         stars: 4,
-//         count: 127
-//     },
-//     price_cents: 2095,
-// },
-// {
-//     image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
-//     name:"Adults Plain Cotton T-Shirt-2 Pack",
-//     ratings: {
-//         stars: 4.5,
-//         count: 56
-//     },
-//     price_cents: 799,
-// }
-// ]
-
 let productsHtml ='';
 
 products.forEach((element) => {
@@ -54,7 +24,7 @@ products.forEach((element) => {
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class="js-selector-${element.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -75,9 +45,38 @@ products.forEach((element) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary" data-product-id ="${element.id}">
             Add to Cart
           </button>
         </div>`
 });
 document.querySelector('.js-amazon').innerHTML = productsHtml;
+
+let cart_quantity = 0;
+
+document.querySelectorAll('.add-to-cart-button').forEach(button =>{
+    const id = button.dataset.productId;
+    let pro;
+
+    button.addEventListener("click", item =>{
+        const selector_quantity = document.querySelector(`.js-selector-${id}`).value;
+
+        cart.forEach(product =>{
+            if(product.productId === id){
+                pro = product;
+            }
+        })
+        if(pro){
+            pro.quantity += parseInt(selector_quantity);
+        }
+        else{
+            cart.push({
+                productId: id,
+                quantity: 1
+            })
+        }
+        cart_quantity+= parseInt(selector_quantity);
+        console.log(cart);
+        document.querySelector('.cart-quantity').innerHTML = cart_quantity
+    })        
+})
