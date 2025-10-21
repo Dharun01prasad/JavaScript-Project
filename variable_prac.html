@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>
+        Cart Quantity
+    </title>
+</head>
+
+<body>
+    <button onclick="
+            console.log(`Cart Quantity: ${quantity}`);
+        ">
+        Show Quantity
+    </button>
+    <button onclick="
+            quantity = quantity +1;
+            console.log(`Cart Quantity: ${quantity}`);
+        ">
+        Add to Cart
+    </button>
+    <button onclick="
+            quantity = quantity + 2;
+            console.log(`Cart Quantity: ${quantity}`);
+        ">
+        +2
+    </button>
+    <button onclick="
+            quantity = quantity + 3;
+            console.log(`Cart Quantity: ${quantity}`);
+        ">
+        +3
+    </button>
+    <button onclick="
+            console.log('Cart reseted');
+            quantity = 0;
+            console.log(`Cart Quantity: ${quantity}`);
+        ">
+        Reset Cart
+    </button>
+
+    <script>
+        let quantity = 0; //can change the variable value later on
+        const q = 0; //can't change the variable value later on
+        var qu = 0; //can change the value but has problems with the scope of variables
+    </script>
+</body>
+
+</html>

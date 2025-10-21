@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>
+        Document Object Model
+    </title>
+    <style>
+        .sub-btn{
+            padding: 5px 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .is-subscribed{
+            color: black;
+            background-color: rgb(217, 216, 216);
+        }
+
+        .inp{
+            border-color: rgb(120, 119, 119);
+            border-width: 1px;
+            border-style: solid;
+            padding: 10px;
+            width: 180px;
+            font-size: 15px;
+        }
+
+        #calculate-btn{
+            background-color: green;
+            color: white;
+            font-weight: 500;
+            cursor:pointer;
+            border: none;
+            padding: 11px;
+            width: 90px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>
+        YouTube Subscribe Button
+    </h2>
+    <button class="sub-btn" onclick="
+        sub();
+    ">
+        Subscribe
+    </button>
+    <h2 style="margin-top: 20px;">
+        Rock Paper Scissors
+    </h2>
+    <a href="">Click here</a>
+    <h2 style="margin-top: 20px;">
+        Amaozn Shipping Calculator
+    </h2>
+    <p>
+        Orders under $40 = +$10 shipping<br>Orders over $40 = FREE shipping
+    </p>
+    <input  class="inp" type="text" placeholder="Cost of order" onkeydown="
+    if(event.key === 'Enter'){
+        calculateTotal();
+    }
+    "></input>
+    <button id="calculate-btn" onclick="
+        calculateTotal()
+    ">Calculate</button>
+    <p class="result-txt"></p>
+    <h2 style="margin: 20px 0;">CSS version of these projects</h2>
+    <script>
+        function calculateTotal() {
+            let val = Number(document.querySelector('input').value);
+            console.log(val);
+            if (val < 40) {
+                val = val + 10
+            }
+            document.querySelector('.result-txt').innerText = `$${val}`;
+        }
+        function sub() {
+            const value = document.querySelector('.sub-btn');
+            if (value.innerText === 'Subscribe') {
+                document.querySelector('.sub-btn').innerHTML = 'Subscribed';
+                value.classList.add('is-subscribed');
+            }
+            else if (value.innerText === 'Subscribed') {
+                document.querySelector('.sub-btn').innerHTML = 'Subscribe';
+                value.classList.remove('is-subscribed');
+            }
+        }
+    </script>
+</body>
+
+</html>

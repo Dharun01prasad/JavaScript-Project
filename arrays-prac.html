@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            To do's
+        </title>
+        <style>
+            body{
+                font-family: Arial, Helvetica, sans-serif;
+            }
+        </style>
+    </head>
+    <body>
+        <p>
+            Todo List Practice 1
+        </p>
+        <input placeholder="Todo name" class="small-input first-input">
+        <button class="small-add-btn" onclick="console_printing();">
+            Add
+        </button>
+        <p>
+            Todo List Practice 2
+        </p>
+        <input placeholder="Todo name" class="small-input second-input">
+        <button class="small-add-btn" onclick="body_printing()">
+            Add
+        </button>
+        <p class="small-todos"></p>
+        <p>
+            Todo List
+        </p>
+        <input type="text" placeholder="Todo name" class="big-input">
+        <input type="date" class="date-input">
+        <button class="big-add-btn" onclick="final_proj()">
+            Add
+        </button>
+        <p class="final-result"></p>
+        <script>
+            let array1 = [];
+            let array2 = [];
+            let array3 = [];
+            function console_printing(){
+                const val = document.querySelector('.first-input').value;
+                document.querySelector('.first-input').value = '';
+                array1.push(val);
+                console.log(array1);
+            }
+            function body_printing(){
+                const val = document.querySelector('.second-input').value;
+                const printing = document.querySelector('.small-todos');
+                document.querySelector('.second-input').value = '';
+                array2.push(val);
+                let value = '';
+                for(let i=0; i<array2.length; i++){
+                    value += `${array2[i]}<br>`;
+                }
+                printing.innerHTML = value;
+            }
+            function final_proj(){
+                const val = document.querySelector('.big-input').value;
+                const date = document.querySelector('.date-input').value;
+                document.querySelector('.big-input').value = '';
+                document.querySelector('.date-input').value = '';
+                console.log(val, date);
+                
+                const obj = [date,val];
+                
+                array3.push(obj);
+                let value = '';
+                for(let i=0; i<array3.length; i++){
+                    value += `${array3[i][0]} : ${array3[i][1]}<br>`;
+                }
+                document.querySelector('.final-result').innerHTML = value; 
+            }
+        </script>
+    </body>
+</html>

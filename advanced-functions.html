@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Advaned Functions</title>
+    </head>
+    <body>
+        <button onclick="" class="js-button">
+            click
+        </button>
+        <script>
+            function greeting(){
+                console.log("Hello");
+            }   
+            const func1 = function greeting(){
+                console.log("hello");
+            };
+            const fun2 = function(){
+                console.log("Hello");
+            };//Annonnymous function
+            const fun3 = () => {
+                console.log("hello");
+            }
+            const oneline = param => param+3;
+            const object1 = {
+                num: 2,
+                fun: function(){
+                    console.log("hi");
+                }
+            };
+            function run(param){
+                param();
+            }
+            greeting();
+            func1();
+            fun2();
+            fun3();
+            oneline(2);
+            object1.fun();
+            run(fun2); 
+            setTimeout(() => {
+                console.log("timeout");
+            }, (3000)); // Asynchronous code(doesn't wait), runs this function after 3 seconds
+            const interval_id = setInterval(() => {
+                console.log("every 3 seconds")
+            }, 3000);
+
+            setTimeout(() => {
+                clearInterval(interval_id);
+            }, 6000);
+            //new way to traverse arrays
+            [
+                "make dinner",
+                "wash dishes",
+                "watch yt"
+            ].forEach(function(value, index){
+                if(value === "wash dishes"){
+                    return;//works like continue, there is no alternative for break statemnet in foreach
+                }
+                console.log(index);
+                console.log(value);
+            })
+
+            console.log([ 1, -2, 4].filter( (value, index) => {
+                if(value>=0){
+                    return true;//whenever true is returned the value gets added to the new array
+                }
+                else{
+                    return false;//in this case the new array will be [1, 4]
+                }
+            }));
+
+            console.log([1, 2, 3].map(
+                (value, index) =>{
+                    return value*2;//the returned value gets added in the new list,
+                    //in our case the new list will be [2, 4, 6]
+                }
+            ))
+
+            //Instead of onclick attribute use addEventListener()
+            const button_event_listener = () =>{
+                console.log("clicked button");
+            }
+            const button = document.querySelector('.js-button');
+            button.addEventListener("click", button_event_listener); // can add multiple eventlisteners
+            button.removeEventListener("click", button_event_listener);//no longer does the above functionality
+            button.addEventListener("click", ()=>{
+                console.log("new eventListner");
+            })
+
+     </script>
+
+    </body>
+</html>
+
+
+
+
+
+

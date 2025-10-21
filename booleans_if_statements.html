@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>
+        Rock Paper Scissors
+    </title>
+</head>
+
+<body>
+    <h1>
+        Rock Paper Scissors
+    </h1>
+
+    <button onclick="
+        const response = Math.random();
+        if(response >=0 && response< 1/3 ){
+            console.log('Computer: Rock');
+            console.error('Tie');
+        }
+        else if(response >=1/3 && response<2/3){
+            console.log('Computer: Paper');
+            console.error('Lose');
+        }
+        else{
+            console.log('Computer: Scissors');
+            console.error('Win');
+        }
+    ">
+        Rock
+    </button>
+    <button onclick="
+        const response2 = Math.random();
+        if(response2 >=0 && response2< 1/3 ){
+            console.log('Computer: Rock');
+            console.error('Win');
+        }
+        else if(response2 >=1/3 && response2<2/3){
+            console.log('Computer: Paper');
+            console.error('Tie');
+        }
+        else{
+            console.log('Computer: Scissors');
+            console.error('Lose');
+        }
+    ">
+        Paper
+    </button>
+    <button onclick="
+        const response3 = Math.random();
+        if(response3 >=0 && response3< 1/3 ){
+            console.log('Computer: Rock');
+            console.error('Lose');
+        }
+        else if(response3 >=1/3 && response3<2/3){
+            console.log('Computer: Paper');
+            console.error('Win');
+        }
+        else{
+            console.log('Computer: Scissors');
+            console.error('Tie');
+        }
+    ">
+        Scissors
+    </button>
+    <script>
+        const bool = true;
+        if(bool){
+            console.log("hello");
+        }
+        else{
+            console.log("Bye");
+        }
+    </script>
+</body>
+
+</html>
