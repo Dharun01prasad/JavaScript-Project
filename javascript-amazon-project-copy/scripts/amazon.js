@@ -67,7 +67,7 @@ document.querySelectorAll('.add-to-cart-button').forEach(button =>{
             }
         })
         if(pro){
-            pro.quantity += parseInt(selector_quantity);
+            pro.quantity += Number(selector_quantity);
         }
         else{
             cart.push({
@@ -75,7 +75,7 @@ document.querySelectorAll('.add-to-cart-button').forEach(button =>{
                 quantity: 1
             })
         }
-        cart_quantity+= parseInt(selector_quantity);
+        cart_quantity+= Number(selector_quantity);
         console.log(cart);
         document.querySelector('.cart-quantity').innerHTML = cart_quantity
     })        
