@@ -1,3 +1,8 @@
+import { cart, saveToStorage, updateCartQuantity } from "../data/cart.js";
+import { products } from "../data/products.js";
+
+updateCartQuantity();
+
 let productsHtml ='';
 
 products.forEach((element) => {
@@ -52,7 +57,6 @@ products.forEach((element) => {
 });
 document.querySelector('.js-amazon').innerHTML = productsHtml;
 
-let cart_quantity = 0;
 
 document.querySelectorAll('.add-to-cart-button').forEach(button =>{
     const id = button.dataset.productId;
@@ -75,8 +79,9 @@ document.querySelectorAll('.add-to-cart-button').forEach(button =>{
                 quantity: 1
             })
         }
-        cart_quantity+= Number(selector_quantity);
-        console.log(cart);
-        document.querySelector('.cart-quantity').innerHTML = cart_quantity
+
+        saveToStorage()
+        
+        updateCartQuantity()
     })        
 })
