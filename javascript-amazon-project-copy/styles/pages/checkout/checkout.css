@@ -209,3 +209,10 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+
+.empty-message {
+  width: 200px; 
+  margin: 0 auto; 
+  height: 100px;
+  font-size: large;
+}

@@ -96,8 +96,20 @@ function generateCheckoutPage() {
             }
         })
     })
-
-    document.querySelector('.order-summary').innerHTML = value;
+    if(value){
+        document.querySelector('.order-summary').innerHTML = value;
+    }
+    else{
+        document.querySelector('.order-summary').innerHTML = `<div class="empty-message">
+            <div>
+              Empty Cart!
+            </div>
+            <div>
+              <a href="amazon.html">Click here to add Items</a>
+            </div>
+          </div>`;
+    }
+   
 }
 
 function updateSummaryMoney() {
@@ -118,6 +130,7 @@ function updateSummaryMoney() {
     document.querySelector(".js-item-money").innerHTML = `$${(itemPrice / 100).toFixed(2)}`;
     document.querySelector(".js-shipping-money").innerHTML = `$${(shippingPrice / 100).toFixed(2)}`;
     document.querySelector(".js-before-tax-money").innerHTML = `$${((shippingPrice + itemPrice) / 100).toFixed(2)}`;
+    document.querySelector(".js-after-tax-money").innerHTML = `$${((shippingPrice + itemPrice) / 1000).toFixed(2)}`
     document.querySelector(".js-total-money").innerHTML = `$${(((shippingPrice + itemPrice) * 1.1) / 100).toFixed(2)}`;
 }
 
@@ -145,6 +158,10 @@ function attachEventListeners() {
             generateCheckoutPage();
             attachEventListeners();
             updateSummaryMoney();
+            updateCartSummary();
+            if(cart.length === 0){
+                document.querySelector(".order-summary").innerHTML = '<div class="empty-message">Empty Cart!<br><a href="amazon.html">Click here to add Items</a></div>'
+            }
         });
     });
 }
@@ -158,20 +175,3 @@ document.querySelectorAll('.delivery-option-input').forEach(radio => {
         updateSummaryMoney(radio);
     });
 })
-// document.querySelectorAll('.delete-quantity-link').forEach(link => {
-//     let id = link.dataset.productId;
-//     link.addEventListener('click', (link) => {
-//         console.log(id);
-//         document.querySelector(`.js-cart-item-${id}`).remove();
-//         removeFromCart(id);
-//         console.log(cart);
-//         generateCheckoutPage();
-//         document.querySelectorAll('.delivery-option-input').forEach(radio => {
-//         radio.addEventListener('change', () => {
-//             updateSummaryMoney(radio);
-//         });
-// })
-//     })
-// })
-
-
